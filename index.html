@@ -1,11 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inconsolata:wght@200..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Conference ticket generator</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      body {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        font-family: Inconsolata;
+      }
+      .image {
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        height: 100vh;
+        top: 0;
+      }
+      .image-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+      }
+      .image-top {
+        position: absolute;
+        top: 30px;
+        right: 0;
+      }
+      .container {
+        position: absolute;
+        background-color: transparent;
+        text-align: center;
+        width: 600px;
+        color: white;
+        padding-top: 30px;
+      }
+      h1 {
+        font-size: 50px;
+        margin: 0;
+        padding: 0;
+      }
+      p {
+        margin: 0;
+        padding-top: 10px;
+        font-size: 20px;
+      }
+      .input {
+        background-color: transparent;
+        border-radius: 5px;
+        border: solid 2px gray;
+        height: 30px;
+        color: white;
+      }
+      .input-file {
+        width: 100%;
+        height: 100px;
+        border: dashed 2px gray;
+        border-radius: 5px;
+      }
+      .display {
+        display: flex;
+        flex-direction: column;
+        width: 400px;
+        text-align: start;
+      }
+      pre {
+        font-size: 18px;
+      }
+      .disp {
+        display: flex;
+        justify-content: center;
+      }
+      .button {
+        background-color: hsl(7, 88%, 67%);
+        border: 0;
+        margin-top: 10px;
+        height: 40px;
+        border-radius: 5px;
+      }
+      .main {
+        margin-right: 500px;
+      }
+      .ticket {
+        padding-top: 30px;
+        text-align: center;
+        color: white;
+        margin-left: 500px;
+      }
+      .ticket-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+      }
+      .tick {
+        margin-top: 60px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 30px;
+        gap: 40px;
+        margin-left: -50px;
+      }
+      .top-tick {
+        flex: 1;
+        display: flex;
+        gap: 20px;
+        text-align: start;
+      }
+      .bottom-tick {
+        flex: 1;
+        display: flex;
+        gap: 20px;
+        text-align: start;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="assets/images/background-desktop.png" class="image" />
+    <img
+      src="assets/images/pattern-squiggly-line-bottom-desktop.svg"
+      class="image-bottom"
+      alt=""
+    />
+    <img
+      src="assets/images/pattern-squiggly-line-top.svg"
+      class="image-top"
+      alt=""
+    />
+    <div class="main">
+      <div class="container">
+        <img src="assets/images/logo-full.svg" />
+        <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+        <p>Secure your spot at next year's biggest coding conference.</p>
+        <div class="disp">
+          <div class="display">
+            <pre>Upload Avatar</pre>
+            <input type="file" class="input-file" />
+            <pre>Full Name</pre>
+            <input type="text" class="input" id="input-name" />
+            <pre>Email Address </pre>
+            <input type="text" class="input" id="input-email" />
+            <pre>GitHub Username</pre>
+            <input type="text" class="input" id="input-git" />
+            <button class="button">Generate My Ticket</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const btn = document.querySelector(".button");
+    const inputFile = document.querySelector(".input-file");
+    const inputName = document.getElementById("input-name");
+    const inputEmail = document.getElementById("input-email");
+    const inputGithub = document.getElementById("input-git");
+    btn.addEventListener("click", function () {
+      const box = document.createElement("div");
+      box.innerHTML = `
+          <div class="ticket">
+          <img src="assets/images/logo-full.svg" alt="" />
+          <h1>
+            Congrats, ${inputName.value} ! <br />
+            Your ticket is ready.
+          </h1>
+          <p>
+            We've emailed your ticket to<br />
+          ${inputEmail.value} and will send updates in <br />the run up to the event
+          </p>
+          <div class="tick">
+            <img src="assets/images/pattern-ticket.svg" class="ticket-img" />
+            <div class="top-tick">
+              <img src="assets/images/logo-mark.svg" alt="" />
+              <div class="info">
+                <p class="username">${inputGithub.value}</p>
+                <p>Jan 31,2025 / Austin,TX</p>
+              </div>
+            </div>
+            <div class="bottom-tick">
+              <img src="${inputFile.value}" alt="" />
+              <div class="info">
+                <p class="name">${inputName.value}</p>
+                <p class="email">${inputEmail.value}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+          `;
+      document.querySelector(".container").remove();
+      document.querySelector(".main").appendChild(box);
+    });
+  </script>
 </html>
